@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Fitness</string>
+    <string name="workout_title"><u>Workout Name</u></string>
+    <string name="metric_1">Metric 1:</string>
+    <string name="metric_2">Metric 2:</string>
+    <string name="metric_3">Metric 3:</string>
+    <string name="value_1">Value 1</string>
+    <string name="value_2">Value 2</string>
+    <string name="value_3">Value 3</string>
+    <string name="c_burnt">- Kcal</string>
+    <string name="goal">-</string>
+    <string name="menuTitle">-</string>
+</resources>

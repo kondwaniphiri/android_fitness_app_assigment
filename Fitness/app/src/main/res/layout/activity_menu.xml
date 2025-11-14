@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity"
+    android:background="@color/white"
+    >
+
+    <include layout="@layout/header"
+        android:id="@+id/header"
+        />
+
+    <Button
+        android:id="@+id/button_recordActivities"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:cornerRadius="10dp"
+        android:layout_gravity="center"
+        android:backgroundTint="@color/themeBlue"
+        android:text="  Record \n Activities"
+        android:textAlignment="center"
+        android:textSize="25dp"
+        android:paddingHorizontal="50dp"
+        android:paddingVertical="20dp"
+        android:layout_marginBottom="40dp"
+        android:textColor="@color/white"
+        />
+
+    <Button
+        android:id="@+id/button_monitorProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:cornerRadius="10dp"
+        android:layout_gravity="center"
+        android:backgroundTint="@color/themeBlue"
+        android:text="  Monitor \n Progress"
+        android:textAlignment="center"
+        android:textSize="25sp"
+        android:paddingHorizontal="50dp"
+        android:paddingVertical="20dp"
+        android:layout_marginBottom="50dp"
+        android:textColor="@color/white"
+        />
+    <Button
+        android:id="@+id/button_viewWorkouts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:cornerRadius="10dp"
+        android:layout_gravity="center"
+        android:backgroundTint="@color/themeBlue"
+        android:text="  View \n Workouts"
+        android:textAlignment="center"
+        android:textSize="25sp"
+        android:paddingHorizontal="50dp"
+        android:paddingVertical="20dp"
+        android:layout_marginBottom="50dp"
+        android:textColor="@color/white"
+        />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/button_logout"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:src="@drawable/baseline_logout_24"
+        android:backgroundTint="@color/themeBlue"
+        android:layout_marginEnd="30dp"
+        android:layout_gravity="right"
+
+
+        />
+
+
+
+    />
+
+
+
+
+
+
+</LinearLayout>
