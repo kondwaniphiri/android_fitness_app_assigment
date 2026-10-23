@@ -55,46 +55,58 @@ public class ViewWorkouts extends AppCompatActivity implements View.OnClickListe
 
         retrieveWorkouts();
 
+    // apply saved high-contrast preference
+    boolean highContrast = getSharedPreferences("app_prefs", MODE_PRIVATE).getBoolean("high_contrast", false);
+    UIUtils.applyHighContrast(this, highContrast);
+
     }
 
-    private void Setup() throws JSONException {
-        RecyclerView recyclerView = findViewById(R.id.recyclerView);
-        items = new ArrayList<>();
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new MyAdapter(getApplicationContext(),items));
+    private void Setup() {
+        try{
+            RecyclerView recyclerView = findViewById(R.id.recyclerView);
+            if(recyclerView == null){
+                Toast.makeText(this, "RecyclerView not found in layout", Toast.LENGTH_LONG).show();
+                return;
+            }
 
-        for (int i = 0; i < workoutList.length(); i++) {
-            String name = workoutList.getJSONObject(i).getString("name");
-            String metric1 =" - "+ workoutList.getJSONObject(i).getString("metric1")+" - ";
-            String metric2 = " - "+workoutList.getJSONObject(i).getString("metric2")+" - ";
-            String metric3 = " - "+workoutList.getJSONObject(i).getString("metric3")+" - ";
-            items.add(new Items(name, metric1,metric2,metric3));
+            items = new ArrayList<>();
+            recyclerView.setLayoutManager(new LinearLayoutManager(this));
+            final MyAdapter adapter = new MyAdapter(this, items);
+            recyclerView.setAdapter(adapter);
+
+            if(workoutList == null) {
+                // nothing to show
+                return;
+            }
+
+            for (int i = 0; i < workoutList.length(); i++) {
+                org.json.JSONObject obj = workoutList.optJSONObject(i);
+                if(obj == null) continue;
+                String name = obj.optString("name", "");
+                String metric1 = " - " + obj.optString("metric1", "") + " - ";
+                String metric2 = " - " + obj.optString("metric2", "") + " - ";
+                String metric3 = " - " + obj.optString("metric3", "") + " - ";
+                items.add(new Items(name, metric1, metric2, metric3));
+            }
+
+            adapter.notifyDataSetChanged();
+        }catch(Exception e){
+            e.printStackTrace();
+            Toast.makeText(this, "Error loading workouts: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 
     private void retrieveWorkouts(){
-        StringRequest stringRequest = new StringRequest(Request.Method.POST, Constants.ROOT_URL,
-                response -> {
-
-                    try{
-                        workoutList = new JSONArray(response);
-                        Setup();
-
-                    }catch(JSONException e){
-                        e.printStackTrace();
-                    }
-                },
-                error -> Toast.makeText(this, error.getMessage(), Toast.LENGTH_LONG).show()
-        ){
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("action","retrieveWorkouts");
-                return params;
+        Map<String,String> params = new HashMap<>();
+        params.put("action","retrieveWorkouts");
+        NetworkHelper.post(this, params, response -> {
+            try{
+                workoutList = new JSONArray(response);
+                Setup();
+            }catch(JSONException e){
+                e.printStackTrace();
             }
-        };
-        RequestQueue requestQueue = Volley.newRequestQueue(this);
-        requestQueue.add(stringRequest);
+        }, error -> Toast.makeText(this, error.getMessage(), Toast.LENGTH_LONG).show());
     }
 
     @Override

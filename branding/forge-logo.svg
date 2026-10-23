@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160">
+<rect width="160" height="160" rx="32" fill="#0B1F3A"/>
+<path d="M52 43H114L105 62H73V74H102L93 93H73V117H52Z" fill="white"/>
+<path d="M85 102H103V117H85Z" fill="#0073CF"/>
+<text x="188" y="77" font-family="Arial,sans-serif" font-size="43" font-weight="700" fill="#0B1F3A">FORGE FITNESS</text>
+<text x="190" y="113" font-family="Arial,sans-serif" font-size="22" letter-spacing="4" fill="#708090">FITNESS APP</text></svg>

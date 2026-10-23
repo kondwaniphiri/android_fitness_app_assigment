@@ -1,12 +1,13 @@
 package com.example.fitness;
 
 import android.app.ProgressDialog;
+import android.util.Log;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
 import android.view.View;
-import android.widget.Button;
+import com.google.android.material.button.MaterialButton;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -32,7 +33,7 @@ import java.util.Map;
 public class MainActivity extends AppCompatActivity implements View.OnClickListener{
 
 private EditText edit_username, edit_password;
-    private Button button_login;
+private MaterialButton button_login;
 private TextView link_register;
 private ProgressDialog progressDialog;
 
@@ -68,6 +69,9 @@ private ProgressDialog progressDialog;
 
         button_login.setOnClickListener(this);
         link_register.setOnClickListener(this);
+        // apply saved high-contrast preference
+        boolean highContrast = getSharedPreferences("app_prefs", MODE_PRIVATE).getBoolean("high_contrast", false);
+        UIUtils.applyHighContrast(this, highContrast);
     }
 
 
@@ -77,40 +81,47 @@ private ProgressDialog progressDialog;
         final String password = edit_password.getText().toString().trim();
         progressDialog.setMessage("Logging in");
         progressDialog.show();
-        StringRequest stringRequest = new StringRequest(Request.Method.POST, Constants.ROOT_URL,
-                response -> {
+    Map<String, String> params = new java.util.HashMap<>();
+    params.put("action","login");
+    params.put("username",username);
+    params.put("password",password);
+
+    NetworkHelper.post(this, params,
+    response -> {
                     progressDialog.dismiss();
+                    Log.d("LoginResponse", "raw response: '" + response + "'");
+                    if (response == null || response.trim().isEmpty()) {
+                        Toast.makeText(getApplicationContext(), "Empty response from server", Toast.LENGTH_LONG).show();
+                        return;
+                    }
                     try {
                         JSONObject jsonObject = new JSONObject(response);
-                        if (jsonObject.getString("login").equals("true")) {
+                        if (jsonObject.optString("login").equals("true")) {
                             edit_password.setText("");
                             edit_username.setText("");
                             Intent intent = new Intent(MainActivity.this, Menu.class);
-                            intent.putExtra("userId", jsonObject.getString("id"));
-                            intent.putExtra("username", jsonObject.getString("username"));
+                            intent.putExtra("userId", jsonObject.optString("id"));
+                            intent.putExtra("username", jsonObject.optString("username"));
                             startActivity(intent);
                         }
-                        Toast.makeText(getApplicationContext(), jsonObject.getString("message"), Toast.LENGTH_LONG).show();
+                        String msg = jsonObject.optString("message");
+                        if (msg == null || msg.trim().isEmpty()) {
+                            // Show the raw response for debugging
+                            Toast.makeText(getApplicationContext(), "Server replied but message was empty. See log for raw response.", Toast.LENGTH_LONG).show();
+                        } else {
+                            Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_LONG).show();
+                        }
                     } catch (JSONException e) {
-                        e.printStackTrace();
+                        Log.e("LoginResponse", "Failed to parse JSON", e);
+                        Toast.makeText(getApplicationContext(), "Invalid JSON from server: " + e.getMessage(), Toast.LENGTH_LONG).show();
                     }
-                },
-                error -> {
-                    progressDialog.hide();
-                    Toast.makeText(getApplicationContext(), error.getMessage(), Toast.LENGTH_LONG).show();
-                }
-        ){
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("action","login");
-                params.put("username",username);
-                params.put("password",password);
-                return params;
-            }
-        };
-        RequestQueue requestQueue = Volley.newRequestQueue(this);
-        requestQueue.add(stringRequest);
+                    },
+                    error -> {
+                        progressDialog.hide();
+                        String err = error == null ? "Unknown error" : error.toString();
+                        Log.e("LoginError", err);
+                        Toast.makeText(getApplicationContext(), "Login request failed: " + err, Toast.LENGTH_LONG).show();
+                    });
     }
 
     @Override

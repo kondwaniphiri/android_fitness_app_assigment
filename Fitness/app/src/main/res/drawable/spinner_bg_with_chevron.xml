@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- base: the existing border/shape -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface" />
+            <stroke android:width="2dp" android:color="@color/accent" />
+            <corners android:radius="8dp" />
+            <padding android:left="6dp" android:top="6dp" android:right="6dp" android:bottom="6dp" />
+        </shape>
+    </item>
+
+    <!-- chevron on the right; constrain its size using inset to avoid stretching -->
+    <item>
+        <inset android:insetLeft="0dp" android:insetTop="0dp" android:insetRight="12dp" android:insetBottom="0dp">
+            <bitmap android:src="@drawable/ic_spinner_chevron" android:gravity="right|center_vertical" android:antialias="true" />
+        </inset>
+    </item>
+</layer-list>

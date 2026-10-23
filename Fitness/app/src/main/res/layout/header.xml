@@ -1,148 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--    fitness app line  -->
-<LinearLayout android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical">
-
-<LinearLayout
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  android:background="@drawable/hero_bg"
+  android:padding="20dp" xmlns:tools="http://schemas.android.com/tools">
+  <LinearLayout
     android:layout_width="match_parent"
-    android:layout_height="70dp"
-    android:background="#0055FF"
-    android:layout_marginBottom="10dp"
-    >
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical">
+    <androidx.appcompat.widget.AppCompatImageView
+      android:layout_width="28dp"
+      android:layout_height="28dp"
+      android:src="@drawable/logo"
+      android:contentDescription="@null"
+      app:tint="@color/lightBlue"
+      android:importantForAccessibility="no" />
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="FITNESS APP"
-        android:textAlignment="center"
-        android:textColor="@color/white"
-        android:layout_marginTop="10dp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif-black"
-        android:textSize="30sp"
-        />
-</LinearLayout>
-    <!--    fitness app line  -->
-
-    <!--    Menu title line   -->
-<TextView
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:layout_marginStart="10dp"
+      android:text="@string/brand_name"
+      android:letterSpacing="0.04"
+      android:textColor="@color/lightBlue"
+      android:textStyle="bold"
+      android:textSize="13sp" />
+    <androidx.appcompat.widget.AppCompatImageView
+      android:layout_width="20dp"
+      android:layout_height="20dp"
+      android:src="@drawable/user"
+      android:contentDescription="@null"
+      app:tint="@color/lightBlue"
+      android:importantForAccessibility="no" />
+    <TextView
+      android:id="@+id/textView_menuUsername"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:maxWidth="140dp"
+      android:maxLines="1"
+      android:ellipsize="end"
+      android:layout_marginStart="8dp"
+      android:textColor="@color/white"
+      android:textSize="14sp"
+      android:text="@string/athlete" />
+  </LinearLayout>
+  <TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:id="@+id/textView_menuTitle"
-android:layout_width="match_parent"
-android:layout_height="wrap_content"
-android:fontFamily="sans-serif-black"
-android:text="@string/menuTitle"
-android:textAlignment="center"
-android:textColor="#0055FF"
-android:textSize="30sp"
-android:textStyle="bold"
-android:layout_marginBottom="20dp"
-    />
-    <!--    Menu title line   -->
-
-    <!--username + goal line  -->
-<LinearLayout
-android:layout_width="match_parent"
-android:layout_height="wrap_content"
-android:orientation="horizontal"
-android:layout_marginBottom="10dp"
-android:layout_marginRight="30dp"
-android:layout_marginLeft="30dp"
-    >
-
-    <LinearLayout
-        android:layout_width="86dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="0.5"
-        android:orientation="horizontal">
-
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/user" />
-
-        <TextView
-            android:id="@+id/textView_menuUsername"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:text="Username"
-            android:textColor="@color/themeBlue"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-<TextView
+    android:text="@string/your_activity"
+    android:textColor="@color/white"
+    android:textSize="28sp"
+    android:textStyle="bold"
+    android:layout_marginTop="22dp" />
+  <TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:id="@+id/textView_menu_goal"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_weight="0.5"
-    android:text="Goal: "
-    android:textColor="@color/themeBlue"
-    android:textSize="18sp"
-    android:textStyle="bold"
-    />
-
-</LinearLayout>
-    <!--username + goal line  -->
-
-    <!-- calendar + set goal line -->
-<LinearLayout
-android:layout_width="match_parent"
-android:layout_height="wrap_content"
-android:orientation="horizontal"
-android:layout_marginRight="30dp"
-android:layout_marginLeft="30dp"
-android:layout_marginBottom="50dp"
-    >
-
-    <LinearLayout
-        android:layout_width="42dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="0.5"
-        android:orientation="horizontal">
-
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_marginTop="10dp"
-            android:src="@drawable/calendar" />
-
-        <TextView
-            android:id="@+id/textView_menuCalendar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:paddingTop="10dp"
-            android:text="-"
-            android:textColor="@color/themeBlue"
-            android:textSize="18dp"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-
-<com.google.android.material.button.MaterialButton
+    android:text="@string/goal_0_kcal"
+    android:textColor="@color/lightBlue"
+    android:textSize="16sp"
+    android:layout_marginTop="10dp" />
+  <com.google.android.material.button.MaterialButton
     android:id="@+id/button_setGoal"
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    android:layout_weight="0.5"
-    android:background="@drawable/butt"
-    android:paddingHorizontal="0dp"
-    android:text="Set Goal"
-    android:textColor="@color/themeBlue"
-    android:textStyle="bold"
-    app:backgroundTint="@null"
-    />
-</LinearLayout>
-    <!-- calendar + set goal line -->
-
-    <!--    blue bottom   -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:background="@color/themeBlue"
-        android:layout_marginBottom="30dp"
-        />
-    <!--    blue bottom   -->
+    android:layout_width="wrap_content"
+    android:layout_height="48dp"
+    android:text="@string/set_goal"
+    android:textAllCaps="false"
+    android:textColor="@color/accentDark"
+    app:backgroundTint="@color/lightBlue"
+    app:cornerRadius="14dp"
+    android:layout_marginTop="10dp" />
 </LinearLayout>

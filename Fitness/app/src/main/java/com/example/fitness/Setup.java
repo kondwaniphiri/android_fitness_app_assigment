@@ -8,7 +8,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -42,52 +41,38 @@ public class Setup {
         this.userId = id;
         this.context = context;
 
-        TextView textView_username = view.findViewById(R.id.textView_menuUsername);
-        textView_goal = view.findViewById(R.id.textView_menu_goal);
-        TextView textView_calendar = view.findViewById(R.id.textView_menuCalendar);
-        MaterialButton mButton_setGoal = view.findViewById(R.id.button_setGoal);
+    TextView textView_username = view.findViewById(R.id.textView_menuUsername);
+    textView_goal = view.findViewById(R.id.textView_menu_goal);
+    MaterialButton mButton_setGoal = view.findViewById(R.id.button_setGoal);
         TextView textViewTitle = view.findViewById(R.id.textView_menuTitle);
-
-        Date date =  new Date();
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-        String finalDate = sdf.format(date);
 
         callGoal();
         textView_username.setText(username);
-        textView_calendar.setText(finalDate);
+    // removed calendar display per design
         textViewTitle.setText(title);
 
 
-        mButton_setGoal.setOnClickListener(v -> setGoal());
+    if(mButton_setGoal != null) mButton_setGoal.setOnClickListener(v -> setGoal());
 
     }
 
     private void callGoal(){
-        StringRequest stringRequest = new StringRequest(Request.Method.POST, Constants.ROOT_URL,
-                response -> {
-                    try{
-                        JSONObject jsonObject = new JSONObject(response);
-                        JSONArray data = jsonObject.getJSONArray("data");
-                        JSONObject oneLine = data.getJSONObject(0);
-                        String retrievedGoal = oneLine.getString("goal");
-                            textView_goal.setText(String.format("Goal: %s Kcal", retrievedGoal));
-                            goal = retrievedGoal;
-                    }catch(JSONException e){
-                        e.printStackTrace();
-                    }
-                },
-                error -> Toast.makeText(context, error.getMessage(), Toast.LENGTH_LONG).show()
-        ){
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("action","retrieveGoal");
-                params.put("id",userId);
-                return params;
+        Map<String, String> params = new HashMap<>();
+        params.put("action","retrieveGoal");
+        params.put("id",userId);
+
+        NetworkHelper.post(context, params, response -> {
+            try{
+                JSONObject jsonObject = new JSONObject(response);
+                JSONArray data = jsonObject.getJSONArray("data");
+                JSONObject oneLine = data.getJSONObject(0);
+                String retrievedGoal = oneLine.getString("goal");
+                textView_goal.setText(String.format("Goal: %s Kcal", retrievedGoal));
+                goal = retrievedGoal;
+            }catch(JSONException e){
+                e.printStackTrace();
             }
-        };
-        RequestQueue requestQueue = Volley.newRequestQueue(context);
-        requestQueue.add(stringRequest);
+        }, error -> Toast.makeText(context, error.getMessage(), Toast.LENGTH_LONG).show());
     }
 
     private void setGoal(){
@@ -100,54 +85,41 @@ public class Setup {
                 ContextCompat.getDrawable(context, R.drawable.dialog_bg)
         );
         dialog.setCancelable(false);
-        Button button_submit = dialog.findViewById(R.id.button_submitButton);
+        MaterialButton button_submit = dialog.findViewById(R.id.button_submitButton);
         EditText editText_exit = dialog.findViewById(R.id.editTextInput);
         TextView textView_exit = dialog.findViewById(R.id.textView_exit);
         dialog.show();
         textView_exit.setOnClickListener(v -> dialog.dismiss());
 
         button_submit.setOnClickListener(v -> {
-            sendGoal(editText_exit.getText().toString().trim());
+            try { WorkoutValues.parse(editText_exit.getText().toString()); }
+            catch (NumberFormatException e) { editText_exit.setError("Enter a non-negative calorie goal"); return; }
+            sendGoal(editText_exit.getText().toString().trim(),dialog);
 
-            new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                Activity activity1 = (Activity) context; // Cast context to Activity
-                Intent intent = activity1.getIntent();
-                activity1.finish();
-                activity1.overridePendingTransition(0, 0);
-                activity1.startActivity(intent);
-                activity1.overridePendingTransition(0, 0);
-
-                dialog.dismiss();
-            }, 2000);
         });
 
     }
 
-    private void sendGoal(String newGoal){
-        StringRequest stringRequest = new StringRequest(Request.Method.POST, Constants.ROOT_URL,
-                response -> {
-                    try{
-                        JSONObject jsonObject = new JSONObject(response);
-                        if(jsonObject.getString("error").equals("false")){
-                            Toast.makeText(context,jsonObject.getString("message") , Toast.LENGTH_LONG).show();
-                        }
-                    }catch(JSONException e){
-                        e.printStackTrace();
-                    }
-                },
-                error -> Toast.makeText(context, error.getMessage(), Toast.LENGTH_LONG).show()
-        ){
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("action","updateGoal");
-                params.put("id",userId);
-                params.put("goal",newGoal);
-                return params;
+    private void sendGoal(String newGoal,Dialog dialog){
+        Map<String, String> params = new HashMap<>();
+        params.put("action","updateGoal");
+        params.put("id",userId);
+        params.put("goal",newGoal);
+
+        NetworkHelper.post(context, params, response -> {
+            try{
+                JSONObject jsonObject = new JSONObject(response);
+                if(jsonObject.getString("error").equals("false")){
+                    Toast.makeText(context,jsonObject.getString("message"),Toast.LENGTH_LONG).show();
+                    goal=newGoal;
+                    textView_goal.setText("Goal: "+newGoal+" kcal");
+                    dialog.dismiss();
+                    if(context instanceof Monitor) ((Monitor)context).getProgress();
+                }
+            }catch(JSONException e){
+                e.printStackTrace();
             }
-        };
-        RequestQueue requestQueue = Volley.newRequestQueue(context);
-        requestQueue.add(stringRequest);
+        }, error -> Toast.makeText(context, error.getMessage(), Toast.LENGTH_LONG).show());
     }
 
     public String getGoal() {

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:fillViewport="true" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+  tools:context=".TrackingActivity"
+  android:id="@+id/main"
+  android:background="@color/bg">
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@drawable/hero_bg"
+      android:padding="24dp">
+      <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/brand_name"
+        android:letterSpacing="0.04"
+        android:textColor="@color/lightBlue"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:drawableStartCompat="@drawable/logo"
+        app:drawableTint="@color/lightBlue"
+        android:drawablePadding="10dp"
+        android:gravity="center_vertical" />
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/go_the_distance"
+        android:textColor="@color/white"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:layout_marginTop="20dp" />
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/record_your_route_while_this_screen_is_open"
+        android:textColor="@color/lightBlue"
+        android:textSize="15sp"
+        android:layout_marginTop="8dp" />
+    </LinearLayout>
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@drawable/card_rounded"
+      android:padding="20dp"
+      android:layout_marginTop="16dp">
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/tracking_status"
+        android:text="@string/ready_to_track"
+        android:textColor="@color/textPrimary"
+        android:textSize="24sp"
+        android:lineSpacingExtra="6dp" />
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/for_the_best_gps_signal_head_outdoors_and_enable_device_location"
+        android:textColor="@color/textPrimary"
+        android:textSize="16sp"
+        android:layout_marginTop="18dp" />
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:id="@+id/btn_start_tracking"
+      android:minHeight="52dp"
+      android:layout_marginTop="12dp"
+      android:text="@string/start_tracking"
+      android:textAllCaps="false"
+      android:textColor="@color/white"
+      app:backgroundTint="@color/accent"
+      app:cornerRadius="16dp" />
+    <com.google.android.material.button.MaterialButton
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:id="@+id/btn_stop_tracking"
+      android:minHeight="52dp"
+      android:layout_marginTop="12dp"
+      android:text="@string/stop_and_save"
+      android:textAllCaps="false"
+      android:textColor="@color/accentDark"
+      app:backgroundTint="@color/lightBlue"
+      app:cornerRadius="16dp" />
+    <Space
+      android:layout_width="1dp"
+      android:layout_height="24dp" />
+  </LinearLayout>
+</ScrollView>

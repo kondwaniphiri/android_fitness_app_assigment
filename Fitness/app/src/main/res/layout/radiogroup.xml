@@ -1,127 +1,29 @@
-<!--    radion button group-->
-<LinearLayout android:layout_width="match_parent"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  android:layout_marginBottom="20dp"
+  android:layout_marginStart="24dp"
+  android:layout_marginEnd="24dp" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
+  <androidx.appcompat.widget.AppCompatSpinner
+    android:id="@+id/spinner_workouts"
+    android:layout_width="match_parent"
+    android:layout_height="43dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="8dp"
+    android:backgroundTint="@color/textPrimary"
+    android:prompt="@string/select_workout"
+    android:spinnerMode="dropdown" />
+  <TextView
+    android:id="@+id/textView_workoutName"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:layout_marginBottom="20dp"
-    android:layout_marginStart="50dp"
-    android:layout_marginEnd="10dp"
-    xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="0dp"
-        >
-
-        <RadioButton
-            android:id="@+id/radioButton_workout1"
-            android:layout_width="190dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="left"
-            android:layout_weight="0.5"
-            android:minHeight="0dp"
-            android:text="-"
-            android:textColor="@color/themeBlue"
-            android:textSize="18dp"
-            android:textStyle="bold"
-
-            />
-
-        <RadioButton
-            android:id="@+id/radioButton_workout2"
-            android:layout_width="165dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="right"
-            android:layout_weight="0.5"
-            android:minHeight="0dp"
-            android:text="-"
-            android:textColor="@color/themeBlue"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="0dp"
-        >
-
-        <RadioButton
-            android:id="@+id/radioButton_workout3"
-            android:layout_width="190dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="left"
-            android:layout_weight="0.5"
-            android:minHeight="0dp"
-            android:text="-"
-            android:textColor="@color/themeBlue"
-            android:textSize="18dp"
-            android:textStyle="bold"
-
-            />
-
-        <RadioButton
-            android:id="@+id/radioButton_workout4"
-            android:layout_width="165dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="right"
-            android:layout_weight="0.5"
-            android:minHeight="0dp"
-            android:text="-"
-            android:textColor="@color/themeBlue"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="0dp"
-        >
-
-        <RadioButton
-            android:id="@+id/radioButton_workout5"
-            android:layout_width="190dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="left"
-            android:layout_weight="1"
-            android:minHeight="0dp"
-            android:text="-"
-            android:textColor="@color/themeBlue"
-            android:textSize="18dp"
-            android:textStyle="bold"
-
-            />
-
-        <RadioButton
-            android:id="@+id/radioButton_workout6"
-            android:layout_width="165dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="right"
-            android:layout_weight="1"
-            android:minHeight="0dp"
-            android:text="-"
-            android:textColor="@color/themeBlue"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/textView_workoutName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/workout_title"
-        android:textAlignment="center"
-        android:textColor="@color/themeBlue"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="30dp"
-        android:layout_marginStart="-50dp"
-        android:layout_marginEnd="-10dp"
-        />
-
+    android:text="@string/menuTitle"
+    android:textAlignment="center"
+    android:textColor="@color/accent"
+    android:textSize="24sp"
+    android:textStyle="bold"
+    android:layout_marginTop="12dp"
+    android:layout_marginBottom="12dp" />
 </LinearLayout>
-    <!--    radion button group-->

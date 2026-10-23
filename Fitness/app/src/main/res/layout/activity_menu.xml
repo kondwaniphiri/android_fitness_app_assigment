@@ -1,85 +1,239 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<ScrollView
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:fillViewport="true" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+  tools:context=".Menu"
+  android:id="@+id/main"
+  android:background="@color/bg">
+  <LinearLayout
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
-    tools:context=".MainActivity"
-    android:background="@color/white"
-    >
-
-    <include layout="@layout/header"
-        android:id="@+id/header"
-        />
-
-    <Button
+    android:padding="20dp">
+    <include
+      android:id="@+id/header"
+      layout="@layout/header" />
+    <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="@string/make_today_count"
+      android:textColor="@color/textPrimary"
+      android:textSize="16sp"
+      android:layout_marginTop="16dp"
+      android:layout_marginBottom="6dp"
+      android:textStyle="bold" />
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@drawable/card_rounded"
+      android:padding="20dp"
+      android:layout_marginTop="16dp">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+        <androidx.appcompat.widget.AppCompatImageView
+          android:layout_width="40dp"
+          android:layout_height="40dp"
+          android:src="@drawable/ic_weightlifting"
+          android:contentDescription="@null"
+          app:tint="@color/accent"
+          android:importantForAccessibility="no" />
+        <TextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:layout_marginStart="14dp"
+          android:text="@string/log_your_workout"
+          android:textColor="@color/textPrimary"
+          android:textSize="20sp"
+          android:textStyle="bold" />
+      </LinearLayout>
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/capture_your_activity_and_keep_the_momentum"
+        android:textColor="@color/textPrimary"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp" />
+      <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:id="@+id/button_recordActivities"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:cornerRadius="10dp"
-        android:layout_gravity="center"
-        android:backgroundTint="@color/themeBlue"
-        android:text="  Record \n Activities"
-        android:textAlignment="center"
-        android:textSize="25dp"
-        android:paddingHorizontal="50dp"
-        android:paddingVertical="20dp"
-        android:layout_marginBottom="40dp"
+        android:minHeight="52dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/record_activity"
+        android:textAllCaps="false"
         android:textColor="@color/white"
-        />
-
-    <Button
+        app:backgroundTint="@color/accent"
+        app:cornerRadius="16dp" />
+    </LinearLayout>
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@drawable/card_rounded"
+      android:padding="20dp"
+      android:layout_marginTop="16dp">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+        <androidx.appcompat.widget.AppCompatImageView
+          android:layout_width="40dp"
+          android:layout_height="40dp"
+          android:src="@drawable/ic_running"
+          android:contentDescription="@null"
+          app:tint="@color/accent"
+          android:importantForAccessibility="no" />
+        <TextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:layout_marginStart="14dp"
+          android:text="@string/see_your_progress"
+          android:textColor="@color/textPrimary"
+          android:textSize="20sp"
+          android:textStyle="bold" />
+      </LinearLayout>
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/check_your_latest_workout_goals_and_history"
+        android:textColor="@color/textPrimary"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp" />
+      <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:id="@+id/button_monitorProgress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:cornerRadius="10dp"
-        android:layout_gravity="center"
-        android:backgroundTint="@color/themeBlue"
-        android:text="  Monitor \n Progress"
-        android:textAlignment="center"
-        android:textSize="25sp"
-        android:paddingHorizontal="50dp"
-        android:paddingVertical="20dp"
-        android:layout_marginBottom="50dp"
+        android:minHeight="52dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/monitor_progress"
+        android:textAllCaps="false"
         android:textColor="@color/white"
-        />
-    <Button
+        app:backgroundTint="@color/accent"
+        app:cornerRadius="16dp" />
+    </LinearLayout>
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@drawable/card_rounded"
+      android:padding="20dp"
+      android:layout_marginTop="16dp">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+        <androidx.appcompat.widget.AppCompatImageView
+          android:layout_width="40dp"
+          android:layout_height="40dp"
+          android:src="@drawable/ic_cycling"
+          android:contentDescription="@null"
+          app:tint="@color/accent"
+          android:importantForAccessibility="no" />
+        <TextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:layout_marginStart="14dp"
+          android:text="@string/explore_activities"
+          android:textColor="@color/textPrimary"
+          android:textSize="20sp"
+          android:textStyle="bold" />
+      </LinearLayout>
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/find_the_metrics_for_all_six_workout_types"
+        android:textColor="@color/textPrimary"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp" />
+      <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:id="@+id/button_viewWorkouts"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:cornerRadius="10dp"
-        android:layout_gravity="center"
-        android:backgroundTint="@color/themeBlue"
-        android:text="  View \n Workouts"
-        android:textAlignment="center"
-        android:textSize="25sp"
-        android:paddingHorizontal="50dp"
-        android:paddingVertical="20dp"
-        android:layout_marginBottom="50dp"
+        android:minHeight="52dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/view_workouts"
+        android:textAllCaps="false"
         android:textColor="@color/white"
-        />
-
+        app:backgroundTint="@color/accent"
+        app:cornerRadius="16dp" />
+    </LinearLayout>
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@drawable/card_rounded"
+      android:padding="20dp"
+      android:layout_marginTop="16dp">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+        <androidx.appcompat.widget.AppCompatImageView
+          android:layout_width="40dp"
+          android:layout_height="40dp"
+          android:src="@drawable/ic_walking"
+          android:contentDescription="@null"
+          app:tint="@color/accent"
+          android:importantForAccessibility="no" />
+        <TextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:layout_marginStart="14dp"
+          android:text="@string/daily_reminders"
+          android:textColor="@color/textPrimary"
+          android:textSize="20sp"
+          android:textStyle="bold" />
+      </LinearLayout>
+      <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/a_little_nudge_to_show_up_for_yourself"
+        android:textColor="@color/textPrimary"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp" />
+      <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_set_reminder"
+        android:minHeight="52dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/set_reminder"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/accent"
+        app:cornerRadius="16dp" />
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:id="@+id/button_gps"
+      android:minHeight="52dp"
+      android:layout_marginTop="12dp"
+      android:text="@string/track_with_gps"
+      android:textAllCaps="false"
+      android:textColor="@color/accentDark"
+      app:backgroundTint="@color/lightBlue"
+      app:cornerRadius="16dp" />
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/button_logout"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:src="@drawable/baseline_logout_24"
-        android:backgroundTint="@color/themeBlue"
-        android:layout_marginEnd="30dp"
-        android:layout_gravity="right"
-
-
-        />
-
-
-
-    />
-
-
-
-
-
-
-</LinearLayout>
+      android:id="@+id/button_logout"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="end"
+      android:layout_marginTop="16dp"
+      android:contentDescription="@string/log_out"
+      android:src="@drawable/baseline_logout_24"
+      app:backgroundTint="@color/lightBlue"
+      app:tint="@color/accentDark" />
+    <Space
+      android:layout_width="1dp"
+      android:layout_height="24dp" />
+  </LinearLayout>
+</ScrollView>

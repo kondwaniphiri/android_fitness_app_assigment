@@ -1,0 +1,17 @@
+/.local-checks/
+/.fix-backup/
+**/build/
+**/.gradle/
+**/.idea/
+**/.externalNativeBuild/
+**/.cxx/
+**/captures/
+**/local.properties
+**/config.local.php
+*.iml
+*.log
+*.hprof
+*.apk
+*.aab
+.DS_Store
+Thumbs.db

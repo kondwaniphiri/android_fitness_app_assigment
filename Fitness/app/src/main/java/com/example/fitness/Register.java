@@ -7,7 +7,7 @@ import android.os.Looper;
 import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
 import android.view.View;
-import android.widget.Button;
+import com.google.android.material.button.MaterialButton;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -33,7 +33,7 @@ import java.util.Map;
 public class Register extends AppCompatActivity implements View.OnClickListener{
 
     private EditText editText_username,editText_password1, editText_password2;
-    private Button button_register;
+    private MaterialButton button_register;
     private TextView link_login;
     private ProgressDialog progressDialog;
 
@@ -73,6 +73,10 @@ public class Register extends AppCompatActivity implements View.OnClickListener{
         link_login.setOnClickListener(this);
         button_register.setOnClickListener(this);
 
+    // apply saved high-contrast preference
+    boolean highContrast = getSharedPreferences("app_prefs", MODE_PRIVATE).getBoolean("high_contrast", false);
+    UIUtils.applyHighContrast(this, highContrast);
+
     }
 
 public void register(){
@@ -80,67 +84,46 @@ public void register(){
     final String password = editText_password1.getText().toString().trim();
     progressDialog.setMessage("Registering User");
     progressDialog.show();
-    StringRequest stringRequest = new StringRequest(Request.Method.POST, Constants.ROOT_URL,
-            response -> {
-                progressDialog.dismiss();
-                try{
-                    JSONObject jsonObject = new JSONObject(response);
+        Map<String,String> params = new HashMap<>();
+        params.put("action","register");
+        params.put("username",username);
+        params.put("password",password);
 
+        NetworkHelper.post(this, params, response -> {
+            progressDialog.dismiss();
+            try{
+                JSONObject jsonObject = new JSONObject(response);
+
+                Toast.makeText(getApplicationContext(), jsonObject.getString("message"), Toast.LENGTH_LONG).show();
+
+                if(jsonObject.getString("error").equals("false")){
+                    editText_password1.setText("");
+                    editText_password2.setText("");
+                    editText_username.setText("");
+                    addProgress(jsonObject.getString("id"));
                     Toast.makeText(getApplicationContext(), jsonObject.getString("message"), Toast.LENGTH_LONG).show();
+                    // Code to run after delay
+                    new Handler(Looper.getMainLooper()).postDelayed(this::finish, 2000);
 
-                    if(jsonObject.getString("error").equals("false")){
-                        editText_password1.setText("");
-                        editText_password2.setText("");
-                        editText_username.setText("");
-                        addProgress(jsonObject.getString("id"));
-                        Toast.makeText(getApplicationContext(), jsonObject.getString("message"), Toast.LENGTH_LONG).show();
-                        // Code to run after delay
-                        new Handler(Looper.getMainLooper()).postDelayed(this::finish, 2000);
-
-
-                    }else if(jsonObject.getString("error").equals("true")){
-                        Toast.makeText(getApplicationContext(), jsonObject.getString("message"), Toast.LENGTH_LONG).show();
-                        editText_password1.setText("");
-                        editText_password2.setText("");
-                        editText_username.setText("");
-                    }
-                }catch(JSONException e){
-                    e.printStackTrace();
+                }else if(jsonObject.getString("error").equals("true")){
+                    Toast.makeText(getApplicationContext(), jsonObject.getString("message"), Toast.LENGTH_LONG).show();
+                    editText_password1.setText("");
+                    editText_password2.setText("");
+                    editText_username.setText("");
                 }
-            },
-            error -> {
-                progressDialog.hide();
-                Toast.makeText(getApplicationContext(), error.getMessage(), Toast.LENGTH_LONG).show();
+            }catch(JSONException e){
+                e.printStackTrace();
             }
-    ){
-        @Override
-        protected Map<String, String> getParams() {
-            Map<String, String> params = new HashMap<>();
-            params.put("action","register");
-            params.put("username",username);
-            params.put("password",password);
-            return params;
-        }
-    };
-    RequestQueue requestQueue = Volley.newRequestQueue(this);
-    requestQueue.add(stringRequest);
+        }, error -> {
+            progressDialog.hide();
+            Toast.makeText(getApplicationContext(), error.getMessage(), Toast.LENGTH_LONG).show();
+        });
 }
     private void addProgress(String id){
-        StringRequest stringRequest = new StringRequest(Request.Method.POST, Constants.ROOT_URL,
-                response -> {
-                },
-                error -> Toast.makeText(getApplicationContext(), error.getMessage(), Toast.LENGTH_LONG).show()
-        ){
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("action","addSession");
-                params.put("id",id);
-                return params;
-            }
-        };
-        RequestQueue requestQueue = Volley.newRequestQueue(this);
-        requestQueue.add(stringRequest);
+        Map<String,String> params = new HashMap<>();
+        params.put("action","addSession");
+        params.put("id",id);
+        NetworkHelper.post(this, params, response -> {}, error -> Toast.makeText(getApplicationContext(), error.getMessage(), Toast.LENGTH_LONG).show());
     }
 
 

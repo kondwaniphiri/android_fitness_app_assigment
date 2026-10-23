@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="lightGray">#737373</color>
-    <color name="themeBlue">#0055FF</color>
+  <color name="deepNavy">#0B1F3A</color>
+  <color name="trueBlue">#0073CF</color>
+  <color name="slateGray">#708090</color>
+  <color name="bg">#F3F5F7</color>
+  <color name="surface">#FFFFFF</color>
+  <color name="card">#FFFFFF</color>
+  <color name="white">#FFFFFF</color>
+  <color name="lightBlue">#E6F1FA</color>
+  <color name="textPrimary">#0B1F3A</color>
+  <color name="textSecondary">#465564</color>
+  <color name="muted">#526171</color>
+  <color name="accent">#0073CF</color>
+  <color name="accentDark">#0B1F3A</color>
+  <color name="accent_cycling">#0073CF</color>
+  <color name="accent_running">#0B1F3A</color>
+  <color name="accent_swimming">#0073CF</color>
+  <color name="accent_walking">#708090</color>
+  <color name="accent_rowing">#0B1F3A</color>
+  <color name="accent_weightlifting">#0073CF</color>
 </resources>

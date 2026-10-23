@@ -1,7 +1,32 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Fitness" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
-    </style>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style
+    name="Base.Theme.Fitness"
+    parent="Theme.Material3.Light.NoActionBar">
+    <item
+      name="android:windowBackground">@color/bg</item>
+    <item
+      name="colorPrimary">@color/accentDark</item>
+    <item
+      name="colorOnPrimary">@color/white</item>
+    <item
+      name="colorSecondary">@color/accent</item>
+    <item
+      name="colorSurface">@color/white</item>
+    <item
+      name="colorOnSurface">@color/textPrimary</item>
+    <item
+      name="android:fontFamily">sans-serif</item>
+    <item
+      name="android:statusBarColor">@color/bg</item>
+    <item
+      name="android:navigationBarColor">@color/bg</item>
+    <item
+      name="android:windowLightStatusBar">true</item>
+    <item
+      name="fontFamily">sans-serif</item>
+  </style>
+  <style
+    name="Theme.Fitness"
+    parent="Base.Theme.Fitness" />
 </resources>
